@@ -12,6 +12,10 @@ class CpfValidator {
     if (cpfRegex.hasMatch(cpf)) {
       return 'CPF válido';
     }
+    if (cpf.contains(RegExp(r'[A-Z]'))) {
+      return 'Formato inválido';
+    }
+
     return null;
   }
 }
@@ -51,6 +55,13 @@ void main() {
         () {
           final result = cpfValidator.validate('123.456.789-00');
           expect(result, equals('CPF válido'));
+        },
+      );
+      test(
+        'deve retornar uma mensagem de erro caso o cpf tenha tenha letras',
+        () {
+          final result = cpfValidator.validate('a11.48A.952-FE');
+          expect(result, equals('Formato inválido'));
         },
       );
     },
